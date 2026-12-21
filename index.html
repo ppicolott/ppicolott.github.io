@@ -11,52 +11,89 @@
 <meta property="og:url" content="https://ppicolott.github.io/">
 <style>
   :root {
-    --bg: #120d03;
-    --panel: #1c1508;
-    --line: #3a2d12;
-    --text: #f3ead6;
-    --muted: #b9a984;
-    --accent: #f6c440;
-    --accent-soft: #e9b95a;
+    --bg: #0a0918;
+    --panel: rgba(23, 20, 52, .72);
+    --panel-solid: #171434;
+    --line: rgba(140, 130, 255, .22);
+    --text: #eef0ff;
+    --muted: #a9aed6;
+    --cyan: #6ff3ff;
+    --violet: #a98bff;
+    --magenta: #ff5fd2;
+    --gold: #ffd166;
+    --holo: linear-gradient(100deg, #6ff3ff 0%, #a98bff 35%, #ff5fd2 65%, #ffd166 100%);
     --max: 1120px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    background: var(--bg);
     color: var(--text);
     font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(900px 600px at 85% -10%, rgba(169,139,255,.28), transparent 60%),
+      radial-gradient(800px 600px at -10% 30%, rgba(111,243,255,.14), transparent 60%),
+      radial-gradient(900px 700px at 110% 80%, rgba(255,95,210,.14), transparent 60%),
+      linear-gradient(rgba(140,130,255,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140,130,255,.06) 1px, transparent 1px);
+    background-size: auto, auto, auto, 48px 48px, 48px 48px;
+    background-attachment: fixed;
   }
-  a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(246,196,64,.4); text-underline-offset: 3px; }
-  a:hover { text-decoration-color: var(--accent); }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1px 1px at 72% 12%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 40% 64%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1px 1px at 88% 52%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 24% 86%, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 60% 34%, rgba(255,255,255,.45), transparent 60%);
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+  nav, header, section, footer { position: relative; z-index: 1; }
+  a { color: var(--cyan); text-decoration: underline; text-decoration-color: rgba(111,243,255,.4); text-underline-offset: 3px; }
+  a:hover { color: var(--magenta); text-decoration-color: var(--magenta); }
   .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
 
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(18,13,3,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,9,24,.78); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--holo); opacity: .6; }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  nav .name { font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: .3px; }
+  nav .name { font-weight: 800; color: var(--text); text-decoration: none; letter-spacing: .5px; }
   nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
   nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
-  nav ul a:hover { color: var(--accent); }
+  nav ul a:hover { color: var(--cyan); }
 
   header.hero { padding: 96px 0 72px; }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
-  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; margin: 0 0 14px; }
-  h1 { font-size: 56px; line-height: 1.05; margin: 0 0 18px; }
+  .eyebrow { font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; font-size: 13px; margin: 0 0 14px;
+             background: var(--holo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 { font-size: 56px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -.5px; }
+  h1 .holo { background: var(--holo); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+  @keyframes shine { to { background-position: 200% 0; } }
   .lead { font-size: 20px; color: var(--muted); margin: 0 0 30px; max-width: 34em; }
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
-  .btn.primary { background: var(--accent); color: #1a1204; }
-  .btn.ghost { color: var(--accent); }
-  .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1px solid var(--line); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--holo); color: #0a0918; border: 0; box-shadow: 0 6px 24px rgba(169,139,255,.35); }
+  .btn.ghost { color: var(--text); background: rgba(255,255,255,.04); }
+  .btn.ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .hero-art { position: relative; }
+  .hero-art::before { content: ""; position: absolute; inset: -2px; border-radius: 16px; background: var(--holo); filter: blur(18px); opacity: .45; z-index: -1; }
+  .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
 
-  section { padding: 64px 0; border-top: 1px solid var(--line); }
-  h2 { font-size: 32px; margin: 0 0 8px; }
-  .section-intro { color: var(--muted); margin: 0 0 36px; max-width: 44em; }
+  section { padding: 64px 0; }
+  h2 { font-size: 34px; margin: 0 0 8px; display: inline-block; }
+  h2::after { content: ""; display: block; height: 3px; width: 64px; margin-top: 8px; border-radius: 3px; background: var(--holo); }
+  .section-intro { color: var(--muted); margin: 8px 0 36px; max-width: 44em; }
   h3 { font-size: 22px; margin: 0 0 4px; }
+  h3 a { color: var(--text); text-decoration: none; }
+  h3 a:hover { color: var(--cyan); }
   .meta { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
   ul.points { margin: 0; padding-left: 20px; }
   ul.points li { margin-bottom: 8px; }
+  ul.points li::marker { color: var(--magenta); }
   ul.points b { color: var(--text); }
 
   .feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
@@ -64,28 +101,35 @@
   .media .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
 
   .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
-  .card .thumb { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 8px; margin-bottom: 18px; border: 1px solid var(--line); }
-  .card .nda { aspect-ratio: 460 / 215; border-radius: 8px; margin-bottom: 18px; display: grid; place-items: center; text-align: center; padding: 16px;
-               background: radial-gradient(circle at 70% 30%, rgba(246,196,64,.22), transparent 60%), linear-gradient(135deg, #2a1f0a, #120d03);
+  .card { background: var(--panel); backdrop-filter: blur(6px); border: 1px solid var(--line); border-radius: 16px; padding: 26px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .card:hover { border-color: rgba(111,243,255,.45); box-shadow: 0 10px 40px rgba(111,243,255,.08), 0 0 0 1px rgba(255,95,210,.12); transform: translateY(-2px); }
+  .card .thumb { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 10px; margin-bottom: 18px; border: 1px solid var(--line); }
+  .card .nda, .tile-ph { aspect-ratio: 460 / 215; border-radius: 10px; display: grid; place-items: center; text-align: center; padding: 16px;
+               background: radial-gradient(circle at 75% 25%, rgba(255,95,210,.28), transparent 55%), radial-gradient(circle at 20% 80%, rgba(111,243,255,.22), transparent 55%), linear-gradient(135deg, #1d1845, #0d0b22);
                border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-  .card .nda strong { display: block; color: var(--accent); font-size: 20px; margin-bottom: 4px; }
+  .card .nda { margin-bottom: 18px; }
+  .card .nda strong, .tile-ph strong { display: block; font-size: 20px; margin-bottom: 4px; background: var(--holo); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tile-ph strong { font-size: 16px; }
+  .tile-ph { font-size: 12px; margin-bottom: 6px; }
   .card.wide { grid-column: 1 / -1; }
 
   .titles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
-  .titles a { text-decoration: none; color: var(--muted); font-size: 14px; }
-  .titles img { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; margin-bottom: 6px; }
-  .titles a:hover { color: var(--accent); }
+  .titles > a, .titles > div { text-decoration: none; color: var(--text); font-size: 14px; }
+  .titles img { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; margin-bottom: 6px; transition: transform .2s, box-shadow .2s; }
+  .titles > a:hover img { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 26px rgba(169,139,255,.35); }
+  .titles > a:hover { color: var(--cyan); }
+  .titles .tag { display: block; font-size: 12px; color: var(--gold); }
+  .embed { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 18px; background: #000; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
   .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-  .skills h4 { margin: 0 0 8px; color: var(--accent); font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; }
+  .skills h4 { margin: 0 0 8px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--cyan); }
+  .skills div:nth-child(3n+2) h4 { color: var(--magenta); }
+  .skills div:nth-child(3n) h4 { color: var(--gold); }
   .skills p { margin: 0; color: var(--muted); font-size: 15px; }
 
-  .embed { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 18px; background: #000; }
-  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .titles .tag { display: block; font-size: 12px; color: var(--accent-soft); }
-  .soon { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1204; background: var(--accent-soft); border-radius: 4px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+  .soon { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #0a0918; background: var(--holo); border-radius: 999px; padding: 2px 10px; margin-left: 8px; vertical-align: middle; }
 
   footer { border-top: 1px solid var(--line); padding: 48px 0 64px; color: var(--muted); }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
@@ -97,6 +141,7 @@
     nav ul { display: none; }
     header.hero { padding: 56px 0 48px; }
   }
+  @media (prefers-reduced-motion: reduce) { body::before, h1 .holo { animation: none; } }
 </style>
 </head>
 <body>
@@ -117,7 +162,7 @@
   <div class="wrap">
     <div>
       <p class="eyebrow">Technical Artist · Graphics Rendering Engineer</p>
-      <h1>Shaders that hold up in motion and fit the frame budget.</h1>
+      <h1>Shaders that hold up in motion and <span class="holo">fit the frame budget.</span></h1>
       <p class="lead">I work where rendering meets gameplay. I write the shaders, build the systems and tools that drive
         them, and profile until they run on the target hardware. Four years shipping Unity games, now building an
         Unreal Engine 5 lab in C++ and HLSL.</p>
@@ -127,7 +172,7 @@
         <a class="btn ghost" href="https://github.com/ppicolott" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-    <img src="media/hero.jpg" alt="Three holographic trading cards of Nina the corgi: golden, rainbow holo and ultra rare">
+    <div class="hero-art"><img src="media/hero.jpg" alt="Three holographic trading cards of Nina the corgi: golden, rainbow holo and ultra rare"></div>
   </div>
 </header>
 
@@ -233,11 +278,15 @@
         <p class="meta">2023 · Unity, C#</p>
         <ul class="points">
           <li><b>Nex Digital:</b> VR, AR and MR advergames and interactive installations for brand events, including CCXP23 Amazon Prime "Packed and Ready", on Meta Quest (Android) headsets, Kinect, webcams and Arduino.</li>
-          <li><b>Izyplay Game Studio:</b> hypercasual and hybrid-casual 3D browser games built end to end (gameplay, cameras, animation, FX and performance):
-            <a href="https://www.crazygames.com/game/beach-ball" target="_blank" rel="noopener">Beach Ball</a>,
-            <a href="https://www.crazygames.com/game/heist-master" target="_blank" rel="noopener">Heist Master</a> and
-            <a href="https://www.crazygames.com/game/spooky-island" target="_blank" rel="noopener">Spooky Island</a> on CrazyGames.</li>
+          <li><b>Izyplay Game Studio:</b> hypercasual and hybrid-casual 3D browser games built end to end (gameplay, cameras, animation, FX and performance).</li>
         </ul>
+        <div class="titles">
+          <a href="https://www.crazygames.com/game/beach-ball" target="_blank" rel="noopener">
+            <img src="media/beach_ball.jpg" alt="">Beach Ball<span class="tag">Izyplay · play on CrazyGames</span></a>
+          <div><div class="tile-ph"><div><strong>Heist Master</strong>Puzzle · browser</div></div>Heist Master<span class="tag">Izyplay · no longer listed</span></div>
+          <div><div class="tile-ph"><div><strong>Spooky Island</strong>Action · browser</div></div>Spooky Island<span class="tag">Izyplay · no longer listed</span></div>
+          <div><div class="tile-ph"><div><strong>CCXP23</strong>Amazon Prime VR/AR</div></div>Packed and Ready<span class="tag">Nex Digital · event</span></div>
+        </div>
       </div>
     </div>
   </div>
