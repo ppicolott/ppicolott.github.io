@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paula Picolott · Technical Artist</title>
+<meta name="description" content="Technical Artist and graphics engineer: real-time rendering, shaders and performance in Unity and Unreal Engine 5.">
+<meta property="og:title" content="Paula Picolott · Technical Artist">
+<meta property="og:description" content="Real-time rendering, shaders and performance in Unity and Unreal Engine 5.">
+<meta property="og:image" content="https://ppicolott.github.io/media/Nina_SocialPreview.jpg">
+<meta property="og:url" content="https://ppicolott.github.io/">
+<style>
+  :root {
+    --bg: #120d03;
+    --panel: #1c1508;
+    --line: #3a2d12;
+    --text: #f3ead6;
+    --muted: #b9a984;
+    --accent: #f6c440;
+    --accent-soft: #e9b95a;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(246,196,64,.4); text-underline-offset: 3px; }
+  a:hover { text-decoration-color: var(--accent); }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(18,13,3,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .name { font-weight: 700; color: var(--text); text-decoration: none; letter-spacing: .3px; }
+  nav ul { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav ul a:hover { color: var(--accent); }
+
+  header.hero { padding: 96px 0 72px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; margin: 0 0 14px; }
+  h1 { font-size: 56px; line-height: 1.05; margin: 0 0 18px; }
+  .lead { font-size: 20px; color: var(--muted); margin: 0 0 30px; max-width: 34em; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
+  .btn.primary { background: var(--accent); color: #1a1204; }
+  .btn.ghost { color: var(--accent); }
+  .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); }
+
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 32px; margin: 0 0 8px; }
+  .section-intro { color: var(--muted); margin: 0 0 36px; max-width: 44em; }
+  h3 { font-size: 22px; margin: 0 0 4px; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+  ul.points { margin: 0; padding-left: 20px; }
+  ul.points li { margin-bottom: 8px; }
+  ul.points b { color: var(--text); }
+
+  .feature { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+  .media video, .media img { width: 100%; display: block; border-radius: 12px; border: 1px solid var(--line); background: #000; }
+  .media .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; }
+  .card .thumb { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 8px; margin-bottom: 18px; border: 1px solid var(--line); }
+  .card .nda { aspect-ratio: 460 / 215; border-radius: 8px; margin-bottom: 18px; display: grid; place-items: center; text-align: center; padding: 16px;
+               background: radial-gradient(circle at 70% 30%, rgba(246,196,64,.22), transparent 60%), linear-gradient(135deg, #2a1f0a, #120d03);
+               border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .card .nda strong { display: block; color: var(--accent); font-size: 20px; margin-bottom: 4px; }
+  .card.wide { grid-column: 1 / -1; }
+
+  .titles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 18px; }
+  .titles a { text-decoration: none; color: var(--muted); font-size: 14px; }
+  .titles img { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; margin-bottom: 6px; }
+  .titles a:hover { color: var(--accent); }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .skills div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .skills h4 { margin: 0 0 8px; color: var(--accent); font-size: 15px; letter-spacing: 1px; text-transform: uppercase; }
+  .skills p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .embed { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 18px; background: #000; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .titles .tag { display: block; font-size: 12px; color: var(--accent-soft); }
+  .soon { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #1a1204; background: var(--accent-soft); border-radius: 4px; padding: 2px 8px; margin-left: 8px; vertical-align: middle; }
+
+  footer { border-top: 1px solid var(--line); padding: 48px 0 64px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+
+  @media (max-width: 860px) {
+    h1 { font-size: 40px; }
+    .hero .wrap, .feature, .cards, .skills { grid-template-columns: 1fr; }
+    .titles { grid-template-columns: repeat(2, 1fr); }
+    nav ul { display: none; }
+    header.hero { padding: 56px 0 48px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Paula Picolott</a>
+    <ul>
+      <li><a href="#lab">Lab</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Technical Artist · Graphics Rendering Engineer</p>
+      <h1>Shaders that hold up in motion and fit the frame budget.</h1>
+      <p class="lead">I work where rendering meets gameplay. I write the shaders, build the systems and tools that drive
+        them, and profile until they run on the target hardware. Four years shipping Unity games, now building an
+        Unreal Engine 5 lab in C++ and HLSL.</p>
+      <div class="buttons">
+        <a class="btn primary" href="#lab">See the work</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/paulapicolott/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/ppicolott" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <img src="media/hero.jpg" alt="Three holographic trading cards of Nina the corgi: golden, rainbow holo and ultra rare">
+  </div>
+</header>
+
+<section id="lab">
+  <div class="wrap">
+    <h2>Unreal Graphics Lab</h2>
+    <p class="section-intro">A public lab in Unreal Engine 5.9 for rendering experiments, written in C++ and HLSL.
+      <a href="https://github.com/ppicolott/UnrealGraphicsLab" target="_blank" rel="noopener">Source on GitHub</a>.</p>
+
+    <div class="feature">
+      <div class="media">
+        <video src="media/cards.mp4" poster="media/cards_poster.jpg" autoplay muted loop playsinline controls></video>
+        <div class="row">
+          <video src="media/card_flip.mp4" autoplay muted loop playsinline></video>
+          <figure style="margin:0"><img src="media/nina.jpg" alt="Paula with Nina, the real corgi behind the cards"><figcaption style="color:var(--muted);font-size:14px;margin-top:8px">Nina, the real corgi behind the cards.</figcaption></figure>
+        </div>
+      </div>
+      <div>
+        <h3>Holographic trading cards</h3>
+        <p class="meta">Unreal Engine 5.9 · C++ · HLSL · UMG · Movie Render Queue</p>
+        <ul class="points">
+          <li><b>Procedural rainbow foil</b> that shifts with the view angle, with Voronoi prism facets and cracked-ice edges.</li>
+          <li><b>Gold</b> from a gradient map, with metallic grain, micro-sparkles and engraved concentric rings in the normal.</li>
+          <li><b>Parallax</b> lifts the character above the background, and a soft <b>glare follows the mouse</b>.</li>
+          <li><b>Multichrome card back</b> whose swirls change hue with the view angle.</li>
+          <li><b>Data-driven text:</b> each card is a Data Asset, laid out by a C++ UMG widget rendered into the card's material, so text gets the same lighting.</li>
+          <li><b>Showcase pawn</b> with drag-to-spin, pack-opening slides and zoom; hero shots rendered in Movie Render Queue.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cards" style="margin-top:36px">
+      <div class="card">
+        <h3>Stylized ocean <span class="soon">In progress</span></h3>
+        <p class="meta">Unreal Engine 5 · HLSL</p>
+        <p style="margin:0;color:var(--muted)">Gerstner waves with crest foam, built as the lab's next experiment.</p>
+      </div>
+      <div class="card">
+        <h3>Interactive mud and hose <span class="soon">In progress</span></h3>
+        <p class="meta">Unreal Engine 5 · C++ · HLSL</p>
+        <p style="margin:0;color:var(--muted)">A mud surface with real thickness that the player washes off with a hose, painted into a mask on the GPU.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Professional work</h2>
+    <p class="section-intro">Rendering, shaders and performance on shipped and in-development Unity games, plus earlier VR/AR and browser games.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="nda"><div><strong>Unannounced PC title</strong>Visuals under NDA</div></div>
+        <h3>Unannounced PC title</h3>
+        <p class="meta">Mega Cat Studios · 2026 · Unity URP, HLSL, compute shaders · PC and Steam Deck</p>
+        <ul class="points">
+          <li><b>Interactive mud</b> with tessellated thickness, PBR and hose washing on the GPU in compute.</li>
+          <li><b>Water sheet</b> on hosed walls, from single drips to a continuous film.</li>
+          <li><b>Machine dirt buildup</b> driven by the terrain and saved with the game, across 7 machines and their attachments.</li>
+          <li><b>Steam Deck, 30 fps:</b> fragment parallax instead of tessellation, mud height baked to one texel read per vertex
+            instead of dozens, grid uploads cut from ~200 KB to the 1 KB blocks that changed.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/09Z-v9ByB5Y" title="Backyard Baseball official gameplay trailer" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        <h3><a href="https://store.steampowered.com/app/3935020/Backyard_Baseball/" target="_blank" rel="noopener">Backyard Baseball</a></h3>
+        <p class="meta">Mega Cat Studios · 2026 · Unity URP · PC on Steam and console ports</p>
+        <ul class="points">
+          <li><b>Shader memory from ~1 GB to 50–80 MB</b> per build with two teammates, moving all 184 build materials to one custom lit shader with migration and audit tools.</li>
+          <li><b>Memory Profiler report tool</b> that found lightmaps from earlier scenes staying in memory.</li>
+          <li><b>Console CPU spikes</b> profiled and traced to code, including ~22 ms GC spikes.</li>
+          <li><b>VFX and features</b> shipped through QA: per-stadium Undergrounder VFX and the end-of-match MVP celebration.</li>
+          <li>Published by Playground Productions. <a href="https://store.steampowered.com/app/3935020/Backyard_Baseball/" target="_blank" rel="noopener">See it on Steam</a> (official gameplay trailer above, by IGN).</li>
+        </ul>
+      </div>
+
+      <div class="card wide">
+        <h3>BGNS Studios</h3>
+        <p class="meta">2023–2026 · Unity, C#, HLSL · four commercial PC titles on Steam</p>
+        <ul class="points">
+          <li><b>Draft Fever Bowl:</b> the loading screen read each roster player's face data from the backend, applied the key
+            blend-shape sliders, baked the full roster into static meshes and released the source meshes, so live
+            substitutions never hitched and matches stopped evaluating blend shapes every frame.</li>
+          <li>Full American football match simulation and Unity Cloud Code backend; HLSL shaders, GPU profiling, LODs and Lottie UI.</li>
+          <li>Paired-animation warp system integrated with MxM Motion Matching, plus editor tools for artists.</li>
+        </ul>
+        <div class="titles">
+          <a href="https://store.steampowered.com/app/3100820/Draft_Fever_Bowl/" target="_blank" rel="noopener">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3100820/header.jpg" alt="">Draft Fever Bowl<span class="tag">Coming soon on Steam</span></a>
+          <a href="https://store.steampowered.com/app/3098820/Rune_Legacy_Idle/" target="_blank" rel="noopener">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3098820/header.jpg" alt="">Rune Legacy Idle<span class="tag">Released 2025</span></a>
+          <a href="https://store.steampowered.com/app/2333280/The_Platform/" target="_blank" rel="noopener">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2333280/header.jpg" alt="">The Platform<span class="tag">Coming soon on Steam</span></a>
+          <a href="https://store.steampowered.com/app/3088750/Alberts_Ark_Idle/" target="_blank" rel="noopener">
+            <img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3088750/header.jpg" alt="">Albert's Ark Idle<span class="tag">Released 2025</span></a>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h3>Earlier work</h3>
+        <p class="meta">2023 · Unity, C#</p>
+        <ul class="points">
+          <li><b>Nex Digital:</b> VR, AR and MR advergames and interactive installations for brand events, including CCXP23 Amazon Prime "Packed and Ready", on Meta Quest (Android) headsets, Kinect, webcams and Arduino.</li>
+          <li><b>Izyplay Game Studio:</b> hypercasual and hybrid-casual 3D browser games built end to end (gameplay, cameras, animation, FX and performance):
+            <a href="https://www.crazygames.com/game/beach-ball" target="_blank" rel="noopener">Beach Ball</a>,
+            <a href="https://www.crazygames.com/game/heist-master" target="_blank" rel="noopener">Heist Master</a> and
+            <a href="https://www.crazygames.com/game/spooky-island" target="_blank" rel="noopener">Spooky Island</a> on CrazyGames.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="section-intro">Unity URP and Unreal Engine 5, from the shader to the profiler.</p>
+    <div class="skills">
+      <div><h4>Rendering</h4><p>HLSL, compute shaders, URP, tessellation and parallax, decals, PBR, Shader Graph, Unreal materials, Lumen.</p></div>
+      <div><h4>Performance</h4><p>Unity Profiler and Memory Profiler, GPU and CPU budgets for PC, Steam Deck and consoles, shader variant and memory reduction.</p></div>
+      <div><h4>Engineering</h4><p>C#, C++, Python, Unity editor tooling, Addressables, ScriptableObject data design, Unreal Data Assets and UMG.</p></div>
+      <div><h4>Art &amp; VFX</h4><p>Particle systems, technical VFX, Blender, LOD and mesh optimization, Movie Render Queue.</p></div>
+      <div><h4>Workflow</h4><p>AI-assisted development (Claude Code, OpenAI Codex), Git, GitLab and GitHub merge requests, code review, Jira, remote Agile teams, Linux (Ubuntu, Debian, CentOS, Red Hat).</p></div>
+      <div><h4>Languages</h4><p>Portuguese native, English fluent at an advanced professional level.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>Paula Picolott · Technical Artist · Brazil (UTC−3), remote</div>
+    <div><a href="https://www.linkedin.com/in/paulapicolott/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/ppicolott" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://www.artstation.com/ppicolott" target="_blank" rel="noopener">ArtStation</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
