@@ -32,34 +32,46 @@
     color: var(--text);
     font: 17px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
     background-color: var(--bg);
-    background-image:
-      radial-gradient(900px 600px at 85% -10%, rgba(169,139,255,.28), transparent 60%),
-      radial-gradient(800px 600px at -10% 30%, rgba(111,243,255,.14), transparent 60%),
-      radial-gradient(900px 700px at 110% 80%, rgba(255,95,210,.14), transparent 60%);
-    background-attachment: fixed;
   }
-  body::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-    background-image:
-      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.7), transparent 60%),
-      radial-gradient(1px 1px at 72% 12%, rgba(255,255,255,.6), transparent 60%),
-      radial-gradient(1.5px 1.5px at 40% 64%, rgba(255,255,255,.5), transparent 60%),
-      radial-gradient(1px 1px at 88% 52%, rgba(255,255,255,.6), transparent 60%),
-      radial-gradient(1px 1px at 24% 86%, rgba(255,255,255,.5), transparent 60%),
-      radial-gradient(1.5px 1.5px at 60% 34%, rgba(255,255,255,.45), transparent 60%);
-    animation: twinkle 6s ease-in-out infinite alternate;
-  }
-  body::after {
-    content: ""; position: fixed; inset: -20%; pointer-events: none; z-index: 0;
+
+  /* Animated background. Every layer ends exactly where it starts, so the loop has no visible seam:
+     the glows run closed circular orbits, and the foil moves by one full period of its own pattern.
+     The durations differ, so the layers do not line up again for hours. Only transform and opacity are animated. */
+  .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .bg i { position: absolute; display: block; }
+  .glow { border-radius: 50%; animation: orbit linear infinite; will-change: transform; }
+  .glow.a { width: 1300px; height: 1300px; right: -420px; top: -760px; transform-origin: 38% 62%; animation-duration: 47s;
+            background: radial-gradient(closest-side, rgba(169,139,255,.30), transparent); }
+  .glow.b { width: 1200px; height: 1200px; left: -640px; top: -8%; transform-origin: 64% 40%; animation-duration: 61s; animation-direction: reverse;
+            background: radial-gradient(closest-side, rgba(111,243,255,.17), transparent); }
+  .glow.c { width: 1300px; height: 1300px; right: -620px; bottom: -560px; transform-origin: 36% 40%; animation-duration: 73s;
+            background: radial-gradient(closest-side, rgba(255,95,210,.17), transparent); }
+  .foil {
+    /* 600px pattern at 115deg = 662.027px when measured horizontally */
+    --period: 662.027px;
+    top: -120px; bottom: -120px; right: -120px; left: calc(-120px - var(--period));
     background: repeating-linear-gradient(115deg,
-      rgba(111,243,255,0) 0px, rgba(111,243,255,.07) 120px, rgba(169,139,255,.08) 240px,
-      rgba(255,95,210,.07) 360px, rgba(255,209,102,.05) 480px, rgba(111,243,255,0) 600px);
+      rgba(111,243,255,0) 0px, rgba(111,243,255,.08) 120px, rgba(169,139,255,.10) 240px,
+      rgba(255,95,210,.08) 360px, rgba(255,209,102,.06) 480px, rgba(111,243,255,0) 600px);
     filter: blur(40px);
     mix-blend-mode: screen;
-    animation: foil 40s linear infinite;
+    animation: foil 36s linear infinite;
+    will-change: transform;
   }
-  @keyframes foil { from { transform: translateX(-10%); } to { transform: translateX(10%); } }
-  @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+  .stars { inset: 0; animation: twinkle 6s ease-in-out infinite alternate; }
+  .stars.one { background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.8), transparent 60%),
+      radial-gradient(1px 1px at 72% 12%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1.5px 1.5px at 40% 64%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1px 1px at 93% 38%, rgba(255,255,255,.6), transparent 60%); }
+  .stars.two { animation-duration: 8.5s; animation-delay: -4s; background-image:
+      radial-gradient(1px 1px at 88% 52%, rgba(255,255,255,.7), transparent 60%),
+      radial-gradient(1px 1px at 24% 86%, rgba(255,255,255,.6), transparent 60%),
+      radial-gradient(1.5px 1.5px at 60% 34%, rgba(255,255,255,.55), transparent 60%),
+      radial-gradient(1px 1px at 5% 58%, rgba(255,255,255,.6), transparent 60%); }
+  @keyframes orbit { to { transform: rotate(360deg); } }
+  @keyframes foil { to { transform: translateX(var(--period)); } }
+  @keyframes twinkle { from { opacity: .35; } to { opacity: 1; } }
   nav, header, section, footer { position: relative; z-index: 1; }
   a { color: var(--cyan); text-decoration: underline; text-decoration-color: rgba(111,243,255,.4); text-underline-offset: 3px; }
   a:hover { color: var(--magenta); text-decoration-color: var(--magenta); }
@@ -73,12 +85,13 @@
   nav ul a { color: var(--muted); text-decoration: none; font-size: 15px; }
   nav ul a:hover { color: var(--cyan); }
 
-  header.hero { padding: 96px 0 72px; }
+  header.hero { padding: 64px 0 36px; }
+  section, .card { scroll-margin-top: 72px; }
   .hero .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
   .eyebrow { font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; font-size: 13px; margin: 0 0 14px;
              background: var(--holo); -webkit-background-clip: text; background-clip: text; color: transparent; }
   h1 { font-size: 56px; line-height: 1.05; margin: 0 0 18px; letter-spacing: -.5px; }
-  h1 .holo { background: var(--holo); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
+  h1 .holo { background: linear-gradient(100deg, #6ff3ff 0%, #a98bff 26%, #ff5fd2 50%, #ffd166 74%, #6ff3ff 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 8s linear infinite; }
   @keyframes shine { to { background-position: 200% 0; } }
   .lead { font-size: 20px; color: var(--muted); margin: 0 0 30px; max-width: 34em; }
   .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -90,6 +103,20 @@
   .hero-art { position: relative; }
   .hero-art::before { content: ""; position: absolute; inset: -2px; border-radius: 16px; background: var(--holo); filter: blur(18px); opacity: .45; z-index: -1; }
   .hero img { width: 100%; border-radius: 14px; border: 1px solid var(--line); display: block; }
+
+  section.overview { padding: 28px 0 48px; }
+  .overview .section-intro { margin-bottom: 22px; }
+  .shelf { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px 14px; }
+  .shelf a { text-decoration: none; color: var(--text); font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .shelf img, .shelf .tile-ph { width: 100%; aspect-ratio: 460 / 215; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: grid; padding: 6px; margin-bottom: 7px; transition: transform .2s, box-shadow .2s; }
+  .shelf img { padding: 0; }
+  .shelf a:hover { color: var(--cyan); }
+  .shelf a:hover img, .shelf a:hover .tile-ph { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 26px rgba(169,139,255,.35); }
+  .shelf .tag { display: block; font-size: 12px; font-weight: 400; color: var(--gold); }
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .jump a { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-size: 14px; text-decoration: none; }
+  .jump a:hover { border-color: var(--cyan); color: var(--cyan); }
+  .jump span { color: var(--muted); }
 
   section { padding: 64px 0; }
   h2 { font-size: 34px; margin: 0 0 8px; display: inline-block; }
@@ -145,19 +172,26 @@
   @media (max-width: 860px) {
     h1 { font-size: 40px; }
     .hero .wrap, .feature, .cards, .skills { grid-template-columns: 1fr; }
-    .titles { grid-template-columns: repeat(2, 1fr); }
+    .titles, .shelf { grid-template-columns: repeat(2, 1fr); }
     nav ul { display: none; }
     header.hero { padding: 56px 0 48px; }
   }
-  @media (prefers-reduced-motion: reduce) { body::before, body::after, h1 .holo { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .bg i, h1 .holo { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+
+<div class="bg" aria-hidden="true">
+  <i class="glow a"></i><i class="glow b"></i><i class="glow c"></i>
+  <i class="foil"></i>
+  <i class="stars one"></i><i class="stars two"></i>
+</div>
 
 <nav>
   <div class="wrap">
     <a class="name" href="#top">Paula Picolott</a>
     <ul>
+      <li><a href="#games">Games</a></li>
       <li><a href="#lab">Lab</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -175,7 +209,7 @@
         them, and profile until they run on the target hardware. Four years shipping Unity games, now building an
         Unreal Engine 5 lab in C++ and HLSL.</p>
       <div class="buttons">
-        <a class="btn primary" href="#lab">See the work</a>
+        <a class="btn primary" href="#work">See my game work</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/paulapicolott/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/ppicolott" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -184,8 +218,34 @@
   </div>
 </header>
 
+<section id="games" class="overview">
+  <div class="wrap">
+    <h2>Games I've worked on</h2>
+    <p class="section-intro">Four years of professional work in Unity. Pick a title to see what I did on it.</p>
+    <div class="shelf">
+      <a href="#byb"><img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3935020/10ae84de59688050a1140103c1ecdbf987d8aeea/header.jpg" alt="">Backyard Baseball<span class="tag">Mega Cat · Steam and consoles</span></a>
+      <a href="#bgns"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3100820/header.jpg" alt="">Draft Fever Bowl<span class="tag">BGNS · Steam</span></a>
+      <a href="#bgns"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3098820/header.jpg" alt="">Rune Legacy Idle<span class="tag">BGNS · Steam</span></a>
+      <a href="#bgns"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/2333280/header.jpg" alt="">The Platform<span class="tag">BGNS · Steam</span></a>
+      <a href="#bgns"><img src="https://cdn.cloudflare.steamstatic.com/steam/apps/3088750/header.jpg" alt="">Albert's Ark Idle<span class="tag">BGNS · Steam</span></a>
+      <a href="#nda"><div class="tile-ph"><div><strong>Under NDA</strong>PC and Steam Deck</div></div>Unannounced PC title<span class="tag">Mega Cat · in development</span></a>
+      <a href="#earlier"><img src="media/beach_ball.jpg" alt="">Beach Ball<span class="tag">Izyplay · CrazyGames</span></a>
+      <a href="#earlier"><img src="media/heist_master.jpg" alt="">Heist Master<span class="tag">Izyplay · CrazyGames</span></a>
+      <a href="#earlier"><img src="media/spooky_island.jpg" alt="">Spooky Island<span class="tag">Izyplay · CrazyGames</span></a>
+      <a href="#earlier"><div class="tile-ph"><div><strong>CCXP23</strong>Amazon Prime VR/AR</div></div>Packed and Ready<span class="tag">Nex Digital · event</span></a>
+    </div>
+    <div class="jump">
+      <a href="#work">Professional work <span>· what I did on each game</span></a>
+      <a href="#lab">Unreal Graphics Lab <span>· personal project</span></a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</section>
+
 <section id="lab">
   <div class="wrap">
+    <p class="eyebrow">Personal project</p>
     <h2>Unreal Graphics Lab</h2>
     <p class="section-intro">A public lab in Unreal Engine 5.9 for rendering experiments, written in C++ and HLSL.
       <a href="https://github.com/ppicolott/UnrealGraphicsLab" target="_blank" rel="noopener">Source on GitHub</a>.</p>
@@ -234,7 +294,7 @@
     <p class="section-intro">Rendering, shaders and performance on shipped and in-development Unity games, plus earlier VR/AR and browser games.</p>
 
     <div class="cards">
-      <div class="card">
+      <div class="card" id="nda">
         <div class="nda"><div><strong>Unannounced PC title</strong>Visuals under NDA</div></div>
         <h3>Unannounced PC title</h3>
         <p class="meta">Mega Cat Studios · 2026 · Unity URP, HLSL, compute shaders · PC and Steam Deck</p>
@@ -247,7 +307,7 @@
         </ul>
       </div>
 
-      <div class="card">
+      <div class="card" id="byb">
         <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/09Z-v9ByB5Y" title="Backyard Baseball official gameplay trailer" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         <h3><a href="https://store.steampowered.com/app/3935020/Backyard_Baseball/" target="_blank" rel="noopener">Backyard Baseball</a></h3>
         <p class="meta">Mega Cat Studios · 2026 · Unity URP · PC on Steam and console ports</p>
@@ -260,7 +320,7 @@
         </ul>
       </div>
 
-      <div class="card wide">
+      <div class="card wide" id="bgns">
         <h3>BGNS Studios</h3>
         <p class="meta">2023–2026 · Unity, C#, HLSL · four commercial PC titles on Steam</p>
         <ul class="points">
@@ -282,7 +342,7 @@
         </div>
       </div>
 
-      <div class="card wide">
+      <div class="card wide" id="earlier">
         <h3>Earlier work</h3>
         <p class="meta">2023 · Unity, C#</p>
         <ul class="points">
